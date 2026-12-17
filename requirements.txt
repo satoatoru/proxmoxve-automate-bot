@@ -1,0 +1,7 @@
+python-telegram-bot>=21.0
+proxmoxer>=2.0
+requests>=2.31
+python-dotenv>=1.0
+# only for LABELS_SOURCE=sheets
+google-api-python-client>=2.100
+google-auth>=2.20

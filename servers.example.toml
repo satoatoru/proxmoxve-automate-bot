@@ -1,0 +1,34 @@
+# One [[server]] table per Proxmox host (each has one node that the bot manages).
+#
+# Secrets are NOT written here: `token_value_env` / `password_env` name environment variables
+# (put them in .env). An API token is preferred: it can be limited to what the bot needs, and
+# it does not expire like a login ticket does.
+#
+# 192.0.2.0/24 and 198.51.100.0/24 are address ranges reserved for documentation.
+
+[[server]]
+id = "alpha"                         # letters, digits, _ and -; used inside buttons
+name = "Alpha"                       # shown in the chat
+host = "192.0.2.10"
+# port = 8006
+node = "pve-alpha"                   # node name as shown in the Proxmox web interface
+user = "botuser@pve"
+token_name = "telegram"              # the token id: user!token_name is created in Datacenter > Permissions > API Tokens
+token_value_env = "PVE_ALPHA_TOKEN"
+verify_ssl = false                   # self-signed certificate; set true when you have a real one
+
+# Optional: the machines are reachable on RDP ports, one per machine. VM number N (counting from
+# vmid_start) uses port rdp_port_start + N. With a table (see labels.example.csv) the bot then
+# shows the name of the person who works on each machine.
+vmid_start = 1001
+rdp_port_start = 50001
+vm_count = 22
+
+[[server]]
+id = "beta"
+name = "Beta"
+host = "198.51.100.20"
+node = "pve-beta"
+user = "botuser@pve"
+password_env = "PVE_BETA_PASSWORD"   # a password works too, but an API token is better
+verify_ssl = false
